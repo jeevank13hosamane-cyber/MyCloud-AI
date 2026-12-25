@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Create account' if stage == 'register' else 'Welcome back' }} · MyCloud AI{% endblock %}
+{% block body %}
+<div class="auth-page">
+  <section class="auth-visual">
+    <a class="brand" href="/login"><span class="brand-mark"><i data-lucide="cloud"></i></span><span>mycloud<span class="brand-ai">.ai</span><small>PERSONAL CLOUD</small></span></a>
+    <div class="auth-copy"><div class="eyebrow">YOUR SPACE. YOUR FILES.</div><h1>Everything you need,<br>right where you left it.</h1><p>A calmer place for your files, ideas, and everything you want to keep close.</p></div>
+    <div class="auth-orb"><i data-lucide="cloud"></i></div>
+  </section>
+  <section class="auth-panel"><div class="auth-card">
+    <div class="eyebrow">MYCLOUD AI</div>
+    {% if stage == 'register' %}
+      <h2>Create your account</h2><p>Set up your personal cloud with your email, username, and password.</p>
+      <form method="post" class="auth-form">
+        <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+        <label>Username<input class="auth-input" name="username" autocomplete="username" minlength="2" maxlength="80" required></label>
+        <label>Email address<input class="auth-input" type="email" name="email" autocomplete="email" placeholder="you@example.com" required></label>
+        <label>Password<input class="auth-input" type="password" name="password" autocomplete="new-password" minlength="8" required></label>
+        <button class="primary">Create account <i data-lucide="arrow-right"></i></button>
+      </form>
+      <div class="auth-switch">Already have an account? <a href="/login">Sign in</a></div>
+    {% else %}
+      <h2>Welcome back</h2><p>Sign in to continue to your personal cloud.</p>
+      <form method="post" class="auth-form">
+        <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+        <label>Email address<input class="auth-input" type="email" name="email" autocomplete="email" required></label>
+        <label>Password<input class="auth-input" type="password" name="password" autocomplete="current-password" required></label>
+        <label class="check-row"><input type="checkbox" name="remember"> Keep me signed in</label>
+        <button class="primary">Sign in <i data-lucide="arrow-right"></i></button>
+      </form>
+      <div class="auth-switch">New to MyCloud AI? <a href="/register">Create an account</a></div>
+    {% endif %}
+  </div></section>
+</div>
+{% endblock %}
